@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="kook,酷客,开黑啦,语音,沟通,工具,游戏,开黑,组队,连麦,社区,交流,聊天,屏幕分享,降噪,社群">
+    <meta name="description" content="KOOK,一个好用的语音沟通工具。">
+    <title>KOOK,一个好用的语音沟通工具 - 官方网站</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Permission Modal -->
+    <div class="kaihei-mask-container" id="permission-modal">
+        <div class="modal-body permission-modal">
+            <div class="modal-close" id="modal-close-btn">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M1 1L13 13M13 1L1 13" stroke="#999" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div id="modal-view-1">
+                <div class="modal-title">国际用户交互授权</div>
+                <div class="modal-user-tag">
+                    <span class="user-name">ellyona<span class="user-discriminator">#6632</span></span>
+                    <span class="user-badge">KOOK国际用户</span>
+                </div>
+                <div class="modal-desc">
+                    当前您的KOOK账号仅可与中国大陆用户进行交互。是否授权您的账号拥有与国际用户交互的额外权限？
+                </div>
+                <div class="modal-benefits-title">授权后您将获得：</div>
+                <ul class="modal-benefits">
+                    <li>
+                        <svg class="benefit-icon" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#7acc35"/><path d="M4.5 8L7 10.5L11.5 5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        添加国际用户为好友
+                    </li>
+                    <li>
+                        <svg class="benefit-icon" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#7acc35"/><path d="M4.5 8L7 10.5L11.5 5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        与国际用户自由连接和交流
+                    </li>
+                </ul>
+                <div class="modal-status-row">
+                    <div class="status-card status-active">
+                        <div class="status-icon-wrap check">
+                            <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#7acc35"/><path d="M5 9L8 12L13 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        </div>
+                        <span class="status-flag">
+                            <img src="images/cn_flag.png" alt="China" style="width: 22px; height: auto; border-radius: 2px; display: block;">
+                        </span>
+                        <span class="status-label">China</span>
+                    </div>
+                    <div class="status-card status-inactive">
+                        <div class="status-icon-wrap cross">
+                            <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#e44b4d"/><path d="M6 6L12 12M12 6L6 12" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+                        </div>
+                        <span class="status-flag">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <line x1="12" y1="2" x2="12" y2="22"></line>
+                                <ellipse cx="12" cy="12" rx="5" ry="10"></ellipse>
+                            </svg>
+                        </span>
+                        <span class="status-label">International</span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-cancel" id="modal-cancel-btn">拒绝</button>
+                    <button class="modal-btn modal-btn-confirm" id="modal-confirm-btn">允许</button>
+                </div>
+            </div>
+
+            <!-- View 2: Success / Pending -->
+            <div id="modal-view-2" style="display: none;">
+                <div class="modal-title">授权已提交</div>
+                <div class="modal-desc" style="margin-bottom: 30px; font-size: 16px; line-height: 24px;">
+                    您将在3天内在KOOK中收到关于额外连接至国际服务器的通知。您可以关闭此页面。
+                </div>
+                <div class="modal-status-row">
+                    <div class="status-card status-active">
+                        <div class="status-icon-wrap check">
+                            <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#7acc35"/><path d="M5 9L8 12L13 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        </div>
+                        <span class="status-flag">
+                            <img src="images/cn_flag.png" alt="China" style="width: 22px; height: auto; border-radius: 2px; display: block;">
+                        </span>
+                        <span class="status-label">China</span>
+                    </div>
+                    <div class="status-card status-pending" style="border-color: #ff9800; background: rgba(255, 152, 0, 0.06);">
+                        <div class="status-icon-wrap clock">
+                            <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#ff9800"/><path d="M9 5v4l2.5 2.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        </div>
+                        <span class="status-flag">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <line x1="12" y1="2" x2="12" y2="22"></line>
+                                <ellipse cx="12" cy="12" rx="5" ry="10"></ellipse>
+                            </svg>
+                        </span>
+                        <span class="status-label">International</span>
+                    </div>
+                </div>
+                <div class="modal-actions" style="justify-content: center; padding-top: 10px;">
+                    <button class="modal-btn modal-btn-confirm" id="modal-ok-btn" style="width: 200px;">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="index-page">
+        <!-- Header -->
+        <div class="theme-header light">
+            <header class="custom-header">
+                <div class="page-inner">
+                    <div class="header-left">
+                        <a href="/" class="logo" id="app-logo">
+                            <img class="site-logo" src="images/kooklogo.png" alt="kook">
+                        </a>
+                        <a class="header-nav home" href="/">首页</a>
+                        <a class="header-nav" href="#">加速器</a>
+                        <a class="header-nav" href="#">帮助中心</a>
+                        <a class="header-nav" href="#">开放平台</a>
+                    </div>
+                    <div class="header-right">
+                        <a class="download-all-btn header-nav">下载APP</a>
+                        <a id="go-app" class="btn-login" href="#">立即进入</a>
+                    </div>
+                </div>
+            </header>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="top">
+            <div class="top-inner">
+                <div class="content">
+                    <div class="big-title">
+                        <div class="title-inner">一个好用的语音沟通工具</div>
+                    </div>
+                    <p>&nbsp;</p>
+                    <div class="content-options">
+                        <button id="type-download-btn" class="button size-md download">Windows版下载</button>
+                        <button id="btn-quick-start" class="button size-md enter">进入Web版 →</button>
+                    </div>
+                </div>
+            </div>
+            <img src="images/top-center-bg.png" alt="" class="bg-img">
+        </div>
+
+        <!-- Content Sections -->
+        <div class="show-contents page-inner">
+            <!-- Section 1 -->
+            <div class="show-content">
+                <div class="img-content">
+                    <img class="img" src="images/content-1.png" alt="不散场的轰趴">
+                </div>
+                <div class="text-content">
+                    <div class="title highlight">不散场的</div>
+                    <div class="title">轰趴</div>
+                    <div class="desc">
+                        与主动呼叫的传统语音相比，KOOK的语音沟通空间一直存在，你可以在那里等自己的朋友来闲聊，也可以在你想聊天的时候去那里找他们，很像一场不散的轰趴。
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="show-content">
+                <div class="text-content">
+                    <div class="title highlight">千奇百怪的</div>
+                    <div class="title">主题服务器</div>
+                    <div class="desc">
+                        人们可以根据自己的喜好加入游戏、音乐、阅读、外语交流等千奇百怪主题的服务器，你也能邀三五好友一起创建属于你们的服务器，就可以轻而易举地每日谈天说地，开黑娱乐消遣。
+                    </div>
+                </div>
+                <div class="img-content">
+                    <img src="images/content-2.png" alt="千奇百怪的主题服务器">
+                </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="show-content">
+                <div class="img-content">
+                    <img src="images/content-3.png" alt="对电子竞技的专业支持">
+                </div>
+                <div class="text-content">
+                    <div class="title">对电子竞技的</div>
+                    <div class="title highlight">专业支持</div>
+                    <div class="desc">
+                        游戏内覆盖和语音提示、OBS直播插件支持、在玩动态提示，对游戏的支持无微不至。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="custom-footer">
+            <div class="page-inner footer-inner">
+                <div class="left">
+                    <div class="nav">
+                        <a href="#">服务协议</a>
+                        <a href="#">隐私保护</a>
+                        <a href="#">联系我们</a>
+                        <a href="#">加入我们</a>
+                        <a href="#">帮助中心</a>
+                        <a href="#">B站专栏</a>
+                    </div>
+                    <div class="icps">
+                        <span class="icp-item">版权所有：北京逍遥一下科技有限公司</span>
+                        <a class="icp-item" target="_blank" href="#">ICP证号：京B2-20200670</a>
+                        <a class="icp-item" target="_blank" href="#">京ICP备19039629号</a>
+                        <a class="icp-item" target="_blank" href="#">网络文化经营许可证京⽹⽂〔2024〕4689-221号</a>
+                        <br>
+                        <span class="icp-item">单位地址：北京市海淀区苏州街3号10层1001室</span>
+                        <a class="icp-item" target="_blank" href="#">网上有害信息举报</a>
+                        <a class="icp-item" target="_blank" href="#">
+                            <img src="images/icp-icon.png" class="police-icon" alt="">
+                            <span>京公网安备 11010802039806号</span>
+                        </a>
+                    </div>
+                    <div class="icps">
+                        <span class="icp-item">举报电话：400-019-8536</span>
+                        <span class="icp-item">举报邮箱：jubao@kookapp.cn</span>
+                    </div>
+                </div>
+                <div class="right">
+                    <div class="icons">
+                        <a href="#" class="icon-item sina"></a>
+                        <a href="#" class="icon-item zhihu"></a>
+                        <a href="#" class="icon-item bilibili"></a>
+                    </div>
+                    <div class="bis">商务合作：bd@kookapp.cn</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            var themeHeader = document.querySelector('.theme-header');
+            var topSection = document.querySelector('.top');
+
+            function onScroll() {
+                var topBottom = topSection.getBoundingClientRect().bottom;
+                if (topBottom <= 109) {
+                    themeHeader.classList.remove('light');
+                } else {
+                    themeHeader.classList.add('light');
+                }
+            }
+
+            window.addEventListener('scroll', onScroll);
+            onScroll();
+
+            // Modal handlers
+            var modal = document.getElementById('permission-modal');
+            var closeBtn = document.getElementById('modal-close-btn');
+            var cancelBtn = document.getElementById('modal-cancel-btn');
+            var confirmBtn = document.getElementById('modal-confirm-btn');
+            var okBtn = document.getElementById('modal-ok-btn');
+            var view1 = document.getElementById('modal-view-1');
+            var view2 = document.getElementById('modal-view-2');
+
+            function closeModal() {
+                modal.style.display = 'none';
+            }
+
+            closeBtn.addEventListener('click', closeModal);
+            cancelBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.kookapp.cn/';
+            });
+            confirmBtn.addEventListener('click', function() {
+                var originalText = confirmBtn.innerText;
+                confirmBtn.innerText = '加载中...';
+                confirmBtn.disabled = true;
+                confirmBtn.style.opacity = '0.7';
+                confirmBtn.style.cursor = 'wait';
+                
+                setTimeout(function() {
+                    view1.style.display = 'none';
+                    view2.style.display = 'block';
+                    confirmBtn.innerText = originalText;
+                    confirmBtn.disabled = false;
+                    confirmBtn.style.opacity = '1';
+                    confirmBtn.style.cursor = 'pointer';
+                }, 5000);
+            });
+            okBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.kookapp.cn/';
+            });
+        })();
+    </script>
+</body>
+</html>
